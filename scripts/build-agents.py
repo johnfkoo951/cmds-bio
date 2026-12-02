@@ -9,7 +9,7 @@ from html import escape
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-MEASURED = "2026-10-15"
+MEASURED = "2026-12-02"
 
 HERO = {
     "kicker": ("에이전트와 하네스", "Agents & Harness"),
@@ -34,9 +34,9 @@ ZOTERO = {
         (("볼트와 위키", "Vault and wiki"), ("본문에는 인용 키만 두고, 에이전트는 키로 원문 위치를 확인합니다", "Notes keep only the citekey; agents check the source location by key")),
     ],
     "stats": [
-        ("453", ("Zotero 서지", "Zotero items")),
-        ("137", ("Zotero 주석", "Annotations")),
-        ("0.6.3", ("플러그인 공개 판", "Plugin release")),
+        ("538", ("Zotero 서지", "Zotero items")),
+        ("158", ("Zotero 주석", "Annotations")),
+        ("0.6.7", ("플러그인 공개 판", "Plugin release")),
     ],
     "links": [
         (("CMDS Zotero (GitHub)", "CMDS Zotero (GitHub)"), "https://github.com/johnfkoo951/cmds-zotero"),
@@ -50,11 +50,11 @@ SCALE = {
     "desc": (f"{MEASURED} 실측입니다. 에이전트와 스킬과 하네스를 따로 셉니다.", f"Measured {MEASURED}. Agents, skills and harnesses are counted separately."),
     "stats": [
         ("9 + 1", ("전문 에이전트와 지휘", "Specialists + conductor")),
-        ("8", ("작업 리그", "Work rigs")),
-        ("120+", ("스킬(절차 패키지)", "Skills (procedures)")),
-        ("16", ("정기 작업", "Scheduled jobs")),
+        ("9", ("작업 리그", "Work rigs")),
+        ("140+", ("스킬(절차 패키지)", "Skills (procedures)")),
+        ("28", ("정기 작업", "Scheduled jobs")),
         ("10,000+", ("볼트 노트", "Vault notes")),
-        ("1,100+", ("LLM Wiki 페이지", "LLM Wiki pages")),
+        ("1,500+", ("LLM Wiki 페이지", "LLM Wiki pages")),
     ],
 }
 
@@ -64,14 +64,14 @@ LAYERS = {
     "desc": ("아래 층일수록 오래 바뀌지 않습니다. 에이전트라고 부르는 것은 가운데 두 층뿐입니다.", "Lower layers change least. Only the two middle layers are called agents."),
     "rows": [
         (("하네스", "Harness"), ("Claude Code, Codex", "Claude Code, Codex"),
-         ("반복 실행, 도구, 맥락, 권한을 주는 실행 환경입니다. 맥 두 대에 OpenRig 작업 리그 8종을 나눠 둡니다(리서치, 블라인드 판정, 덱 제작, 구현과 리뷰 등).",
-          "The runtime that provides the loop, tools, context and permissions. Eight OpenRig work rigs are split across two Macs (research, blind review, decks, build and review, and more).")),
+         ("반복 실행, 도구, 맥락, 권한을 주는 실행 환경입니다. 맥 두 대에 OpenRig 작업 리그 9종을 나눠 둡니다(리서치, 블라인드 판정, 덱 제작, 구현과 리뷰 등).",
+          "The runtime that provides the loop, tools, context and permissions. Nine OpenRig work rigs are split across two Macs (research, blind review, decks, build and review, and more).")),
         (("지휘 에이전트", "Conductor agent"), ("9요한", "9Yohan"),
          ("일을 나누고 합치며, 밖으로 나가는 결과는 사람의 확인을 거칩니다.", "Splits and merges work; anything going out passes human review.")),
         (("전문 에이전트", "Specialist agents"), ("9개", "9"),
          ("연구, 글쓰기, 교육, 창작, 분석, 관계, 개발, 커뮤니티, 자문. 각자 자기 맥락에서 일하고 결과만 돌려줍니다.",
           "Research, writing, teaching, media, analytics, partnerships, engineering, community, advisory. Each works in its own context and returns results.")),
-        (("스킬", "Skills"), ("120여 개", "120+"),
+        (("스킬", "Skills"), ("140여 개", "140+"),
          ("에이전트가 필요할 때 꺼내 읽는 절차서입니다. 덱 제작, 논문 반입, 질문 수신함 처리 등. 스킬은 에이전트가 아닙니다.",
           "Procedures an agent loads when needed: decks, paper intake, inbox handling. A skill is not an agent.")),
         (("규칙 파일", "Rule files"), ("CLAUDE.md, AGENTS.md 외", "CLAUDE.md, AGENTS.md, more"),
@@ -90,7 +90,7 @@ WORKS = {
          ("같은 후보를 이름을 가린 채 Claude, GPT, Gemini, Grok 판정석이 따로 판정합니다. 평균을 내지 않고 이견을 사람에게 올립니다.", "Claude, GPT, Gemini and Grok judges score the same anonymized candidates separately. Disagreements go to a human instead of being averaged."),
          None),
         (("매일 브리핑과 주간 회고", "Daily briefings and weekly reviews"),
-         ("정기 작업 16개가 데일리 노트, 주간 회고, 작업 기록, 모델 정보 갱신을 남깁니다. 사람은 결정 한 줄만 씁니다.", "Sixteen scheduled jobs write daily notes, weekly reviews, work logs and model updates. The human writes one decision line."),
+         ("정기 작업 28개가 데일리 노트, 주간 회고, 작업 기록, 모델 정보 갱신을 남깁니다. 사람은 결정 한 줄만 씁니다.", "Twenty-eight scheduled jobs write daily notes, weekly reviews, work logs and model updates. The human writes one decision line."),
          None),
         (("질문 창구 Ask", "Ask, the question desk"),
          ("공개 자료를 근거로 답하는 상시 질문 창구입니다. 들어온 질문은 볼트 노트가 되고, 에이전트가 답변 초안을 채웁니다.", "An always-on question desk that answers from public material. Each question becomes a vault note, and an agent drafts the reply."),
@@ -206,7 +206,7 @@ TEMPLATE = """<!DOCTYPE html>
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="구요한 · CMDSPACE">
     <meta property="og:title" content="에이전트와 하네스 — 구요한 · CMDSPACE">
-    <meta property="og:description" content="Zotero 원문 연결, 하네스, 9요한 전문 에이전트, 스킬 120여 개, 정기 작업 16개. 구조와 규모, 대표작.">
+    <meta property="og:description" content="Zotero 원문 연결, 하네스, 9요한 전문 에이전트, 스킬 140여 개, 정기 작업 28개. 구조와 규모, 대표작.">
     <meta property="og:url" content="https://bio.cmdspace.work/agents">
     <meta property="og:image" content="https://bio.cmdspace.work/assets/og-bio.png">
     <meta name="twitter:card" content="summary_large_image">
