@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-11-30",
+  "asOf": "2026-12-07",
   "note": "플랫폼별 checkedAt은 실제 확인일. 수집 실패·미시도 시 이전 값과 확인일을 유지하며 lastAttemptAt은 전체 수집 시도일만 뜻함.",
   "platforms": [
     {
@@ -14,10 +14,10 @@
     {
       "id": "x",
       "label": "X",
-      "count": 437,
-      "display": "437",
+      "count": 435,
+      "display": "435",
       "approx": false,
-      "checkedAt": "2026-11-30",
+      "checkedAt": "2026-12-07",
       "status": "verified"
     },
     {
@@ -26,7 +26,7 @@
       "count": 2700,
       "display": "2.7K",
       "approx": true,
-      "checkedAt": "2026-11-30",
+      "checkedAt": "2026-12-07",
       "status": "verified"
     },
     {
@@ -50,10 +50,10 @@
     {
       "id": "github",
       "label": "GitHub",
-      "count": 75,
-      "display": "75",
+      "count": 76,
+      "display": "76",
       "approx": false,
-      "checkedAt": "2026-11-30",
+      "checkedAt": "2026-12-07",
       "status": "verified"
     },
     {
@@ -64,5 +64,5 @@
       "approx": false
     }
   ],
-  "lastAttemptAt": "2026-11-30"
+  "lastAttemptAt": "2026-12-07"
 }
