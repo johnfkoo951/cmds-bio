@@ -81,6 +81,28 @@
     ]
   },
   {
+    "id": "about",
+    "title": "구요한은 이런 사람입니다",
+    "title_en": "Who Yohan Koo is",
+    "href": "https://bio.cmdspace.work/about",
+    "filters": [
+      "profile"
+    ],
+    "icon": "person",
+    "description": "잘하는 것과 해온 것 · 경영진 AI 교육, 연구자 AI 활용, 지식 구조 설계, 직접 만든 도구",
+    "description_en": "What he is good at and what he has done · executive AI education, AI for researchers, knowledge structure, tools he built",
+    "tags": [
+      "#소개",
+      "#강점",
+      "#이력"
+    ],
+    "tags_en": [
+      "#About",
+      "#Strengths",
+      "#Career"
+    ]
+  },
+  {
     "id": "labs",
     "title": "CMDSPACE Labs",
     "title_en": "CMDSPACE Labs",

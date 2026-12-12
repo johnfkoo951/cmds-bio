@@ -16,6 +16,7 @@
 - [CMDSPACE](https://cmdspace.work): 회사·서비스 소개
 - [GitHub](https://github.com/johnfkoo951)
 - [LinkedIn](https://www.linkedin.com/in/yohan-koo-a1baa3138/)
+- [구요한은 이런 사람입니다](https://bio.cmdspace.work/about): 잘하는 것 여섯 가지(경영진 AI 교육, 연구자 AI 활용, 지식 구조 설계, 직접 만든 도구, 측정과 검증, 학습 공동체)와 근거, 걸어온 길, 함께하는 일 (2026-12-12 기준)
 - [에이전트와 하네스](https://bio.cmdspace.work/agents): Zotero 원문 연결, 하네스(Claude Code, Codex), 9요한 전문 에이전트 9개, 스킬 140여 개, 정기 작업 28개의 구조와 대표작 (2026-12-02 실측)
 - [CMDS System Files](https://system.cmdspace.work): 공개 지식 아키텍처
 - [紙散(지산) 블로그](https://jisan.cmdspace.work): 구요한의 저자 블로그 — 에세이·프레임워크 인용 정본
