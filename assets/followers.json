@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-14",
+  "asOf": "2026-12-21",
   "note": "플랫폼별 checkedAt은 실제 확인일. 수집 실패·미시도 시 이전 값과 확인일을 유지하며 lastAttemptAt은 전체 수집 시도일만 뜻함.",
   "platforms": [
     {
@@ -9,7 +9,7 @@
       "display": "1,810",
       "approx": false,
       "checkedAt": "2026-12-14",
-      "status": "verified"
+      "status": "retained"
     },
     {
       "id": "x",
@@ -18,7 +18,7 @@
       "display": "435",
       "approx": false,
       "checkedAt": "2026-12-14",
-      "status": "verified"
+      "status": "retained"
     },
     {
       "id": "threads",
@@ -27,7 +27,7 @@
       "display": "2.7K",
       "approx": true,
       "checkedAt": "2026-12-14",
-      "status": "verified"
+      "status": "retained"
     },
     {
       "id": "instagram",
@@ -54,7 +54,7 @@
       "display": "76",
       "approx": false,
       "checkedAt": "2026-12-14",
-      "status": "verified"
+      "status": "retained"
     },
     {
       "id": "email",
@@ -64,5 +64,5 @@
       "approx": false
     }
   ],
-  "lastAttemptAt": "2026-12-14"
+  "lastAttemptAt": "2026-12-21"
 }
