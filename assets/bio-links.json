@@ -1,44 +1,53 @@
 [
   {
-    "id": "cmds-bootcamp",
-    "title": "CMDS Bootcamp 1기",
-    "title_en": "CMDS Bootcamp · Cohort 1",
-    "href": "https://landing.cmdspace.kr/cmds-bootcamp-2026",
-    "icon": "layers",
-    "description": "옵시디언부터 PKM, LLM Wiki, AI 에이전트 워크플로우까지 4과정 · 온라인과 오프라인(영등포)",
-    "description_en": "Four tracks from Obsidian to PKM, LLM Wiki and AI agent workflows · online and offline (Seoul)",
+    "id": "youth-pkm-workshop-2027",
+    "title": "청소년 PKM & AI 워크숍",
+    "title_en": "Youth PKM & AI Workshop",
+    "href": "https://landing.cmdspace.kr/youth-pkm-workshop-2027",
+    "icon": "graduation-cap",
+    "description": "중고등학생이 자기 기록을 옵시디언에 모으고 AI와 질문하며 프로젝트를 만드는 3주 겨울방학 워크숍 · 영등포 대면",
+    "description_en": "A three-week winter workshop where middle and high school students gather their notes in Obsidian and build a project with AI · in person in Seoul (in Korean)",
     "tags": [
-      "#부트캠프",
+      "#청소년",
+      "#PKM",
       "#옵시디언",
-      "#LLMWiki",
-      "#AI에이전트"
+      "#겨울방학"
     ],
     "tags_en": [
-      "#Bootcamp",
+      "#Youth",
+      "#PKM",
       "#Obsidian",
-      "#LLMWiki",
-      "#AIAgents"
+      "#WinterProgram"
     ],
     "section": "now",
     "phases": [
       {
-        "until": "2026-10-20",
-        "ko": "1기 모집 중 · LLM Wiki 10.21 개강",
-        "en": "Cohort 1 open · LLM Wiki starts Oct 21",
+        "until": "2026-12-31",
+        "ko": "얼리버드 12.31까지 · 1.11 개강",
+        "en": "Early-bird through Dec 31 · starts Jan 11",
         "cta_ko": "신청하기",
         "cta_en": "Apply"
       },
       {
-        "until": "2026-11-04",
-        "ko": "1기 모집 중 · Agent Workflow 11.5 개강",
-        "en": "Cohort 1 open · Agent Workflow starts Nov 5",
+        "until": "2027-01-10",
+        "ko": "모집 중 · 1.11 개강",
+        "en": "Enrollment open · starts Jan 11",
         "cta_ko": "신청하기",
         "cta_en": "Apply"
       },
       {
-        "until": "2026-11-07",
-        "ko": "1기 진행 중 · 11.7 마지막 수업",
-        "en": "Cohort 1 in progress · final session Nov 7"
+        "until": "2027-01-12",
+        "ko": "모집 중 · 수반 1.13, 금반 1.15 시작",
+        "en": "Enrollment open · Wed class Jan 13, Fri class Jan 15",
+        "cta_ko": "신청하기",
+        "cta_en": "Apply"
+      },
+      {
+        "until": "2027-01-14",
+        "ko": "모집 중 · 금요일 심화반 1.15 시작",
+        "en": "Enrollment open · Friday advanced class starts Jan 15",
+        "cta_ko": "신청하기",
+        "cta_en": "Apply"
       }
     ]
   },
