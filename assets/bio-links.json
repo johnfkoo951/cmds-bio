@@ -1,5 +1,36 @@
 [
   {
+    "id": "monthly-obsidian-24",
+    "title": "월간 옵시디언 24회차",
+    "title_en": "Monthly Obsidian #24",
+    "href": "https://form.cmdspace.kr/r/8NeRJk",
+    "icon": "glasses",
+    "description": "구요한은 옵시디언 지식베이스를 이렇게 씁니다 · 메타 글래스 앱 LENS부터 회의와 강의 자산화까지",
+    "description_en": "How Yohan Koo uses his Obsidian knowledge base · from LENS, his Meta glasses app, to turning meetings and lectures into assets (in Korean)",
+    "tags": [
+      "#옵시디언",
+      "#메타글래스",
+      "#LENS",
+      "#온라인"
+    ],
+    "tags_en": [
+      "#Obsidian",
+      "#MetaGlasses",
+      "#LENS",
+      "#Online"
+    ],
+    "section": "now",
+    "phases": [
+      {
+        "until": "2026-12-30",
+        "ko": "무료 신청 · 12.30(수) 19:30 온라인",
+        "en": "Free sign-up · Wed Dec 30, 19:30 KST",
+        "cta_ko": "신청하기",
+        "cta_en": "Sign up"
+      }
+    ]
+  },
+  {
     "id": "youth-pkm-workshop-2027",
     "title": "청소년 PKM & AI 워크숍",
     "title_en": "Youth PKM & AI Workshop",
