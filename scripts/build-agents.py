@@ -6,10 +6,14 @@
 수치 재측정 방법은 docs/06-worklog.md 2026-10-15 항목 참조 (에이전트 정의 수, 리그 수, 스킬 수, 정기 작업 수, Zotero 서지 수).
 """
 from html import escape
+import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 MEASURED = "2026-12-02"
+PAGE_URL = "https://bio.cmdspace.work/agents"
+PERSON_ID = "https://bio.cmdspace.work/#person"
+DESCRIPTION = "구요한(CMDSPACE)이 운영하는 에이전트 시스템의 구조, 규모, 대표작. Zotero 원문 연결부터 하네스, 9요한 전문 에이전트, 스킬, 정기 작업까지."
 
 HERO = {
     "kicker": ("에이전트와 하네스", "Agents & Harness"),
@@ -137,6 +141,34 @@ RELATED = [
 ]
 
 
+def jsonld():
+    data = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "WebPage",
+                "@id": f"{PAGE_URL}#webpage",
+                "url": PAGE_URL,
+                "name": HERO["kicker"][0],
+                "description": DESCRIPTION,
+                "inLanguage": "ko",
+                "dateModified": MEASURED,
+                "about": {"@id": PERSON_ID},
+                "author": {"@id": PERSON_ID},
+            },
+            {
+                "@type": "Person",
+                "@id": PERSON_ID,
+                "name": "구요한",
+                "alternateName": ["Yohan Koo", "具耀翰"],
+                "url": "https://bio.cmdspace.work",
+            },
+        ],
+    }
+    body = json.dumps(data, ensure_ascii=False, indent=4)
+    return "\n".join("    " + line for line in body.splitlines())
+
+
 def t(pair, tag="span", cls=None, html=False):
     ko, en = pair
     c = f' class="{cls}"' if cls else ""
@@ -186,7 +218,8 @@ def build():
     rel = '<div class="chips">' + "".join(ext(u, t(l)) for l, u in RELATED) + "</div>"
     page = TEMPLATE.format(
         kicker=t(HERO["kicker"], "p", "kicker"), title=t(HERO["title"], "h1", html=True), lead=t(HERO["lead"], "p", "lead"),
-        body=s1 + s2 + s3 + s4 + s5 + s6, related=rel, measured=MEASURED)
+        body=s1 + s2 + s3 + s4 + s5 + s6, related=rel, measured=MEASURED,
+        description=escape(DESCRIPTION), page_url=PAGE_URL, jsonld=jsonld())
     (ROOT / "agents.html").write_text(page, encoding="utf-8")
     print("wrote", ROOT / "agents.html")
 
@@ -197,25 +230,40 @@ TEMPLATE = """<!DOCTYPE html>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>에이전트와 하네스 · 구요한 (Yohan Koo) · CMDSPACE</title>
-    <meta name="description" content="구요한(CMDSPACE)이 운영하는 에이전트 시스템의 구조, 규모, 대표작. Zotero 원문 연결부터 하네스, 9요한 전문 에이전트, 스킬, 정기 작업까지.">
+    <meta name="description" content="{description}">
     <meta name="author" content="구요한 (Yohan Koo)">
     <meta name="theme-color" content="#134538" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#06080a" media="(prefers-color-scheme: dark)">
     <link rel="icon" type="image/png" href="/assets/cmds-logo-round.png">
-    <link rel="canonical" href="https://bio.cmdspace.work/agents">
+    <link rel="canonical" href="{page_url}">
+    <link rel="alternate" hreflang="ko" href="https://bio.cmdspace.work/agents">
+    <link rel="alternate" hreflang="en" href="https://bio.cmdspace.work/en/agents">
+    <link rel="alternate" hreflang="x-default" href="https://bio.cmdspace.work/agents">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="구요한 · CMDSPACE">
     <meta property="og:title" content="에이전트와 하네스 — 구요한 · CMDSPACE">
     <meta property="og:description" content="Zotero 원문 연결, 하네스, 9요한 전문 에이전트, 스킬 140여 개, 정기 작업 28개. 구조와 규모, 대표작.">
-    <meta property="og:url" content="https://bio.cmdspace.work/agents">
+    <meta property="og:url" content="{page_url}">
     <meta property="og:image" content="https://bio.cmdspace.work/assets/og-bio.png">
+    <meta property="og:locale" content="ko_KR">
+    <meta property="og:locale:alternate" content="en_US">
     <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">
+{jsonld}
+    </script>
     <script>
         (function () {{
             try {{
                 var saved = localStorage.getItem("bio-theme");
                 var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
                 document.documentElement.setAttribute("data-theme", saved || (prefersDark ? "dark" : "light"));
+            }} catch (e) {{}}
+            // A visitor who chose English with the toggle lands on the /en page; English URLs never redirect.
+            try {{
+                var en = document.querySelector('link[rel="alternate"][hreflang="en"]');
+                if (document.documentElement.lang === "ko" && en && localStorage.getItem("bio-lang") === "en") {{
+                    location.replace(new URL(en.href).pathname + location.search + location.hash);
+                }}
             }} catch (e) {{}}
         }})();
     </script>
@@ -313,25 +361,29 @@ TEMPLATE = """<!DOCTYPE html>
         <header>{kicker}{title}{lead}</header>
         {body}
         <section id="related" aria-labelledby="related-t"><h2 id="related-t" data-ko="함께 보기" data-en="See also">함께 보기</h2>{related}</section>
-        <footer><span data-ko="수치 실측 {measured} · 외부 표기는 반올림" data-en="Measured {measured} · public figures rounded">수치 실측 {measured} · 외부 표기는 반올림</span> · <a href="/">bio.cmdspace.work</a> · <a href="https://cmdspace.work">cmdspace.work</a></footer>
+        <footer><span data-ko="수치 실측 {measured} · 외부 표기는 반올림" data-en="Measured {measured} · public figures rounded">수치 실측 {measured} · 외부 표기는 반올림</span> · <a href="/">bio.cmdspace.work</a> · <a href="https://cmdspace.work">cmdspace.work</a> · <a class="lang-link" href="/en/agents" hreflang="en" lang="en">English</a></footer>
     </main>
     <script>
         (function () {{
             var root = document.documentElement;
-            var lang = "ko";
-            try {{ lang = localStorage.getItem("bio-lang") || "ko"; }} catch (e) {{}}
+            var lang = root.getAttribute("lang") === "en" ? "en" : "ko";
             var langBtn = document.getElementById("langBtn");
             var themeBtn = document.getElementById("themeBtn");
             function apply(l) {{
                 lang = l === "en" ? "en" : "ko";
                 root.setAttribute("lang", lang);
-                try {{ localStorage.setItem("bio-lang", lang); }} catch (e) {{}}
                 document.querySelectorAll("[data-ko][data-en]").forEach(function (el) {{ el.textContent = el.getAttribute(lang === "en" ? "data-en" : "data-ko"); }});
                 document.querySelectorAll("[data-ko-html][data-en-html]").forEach(function (el) {{ el.innerHTML = el.getAttribute(lang === "en" ? "data-en-html" : "data-ko-html"); }});
                 langBtn.textContent = lang === "en" ? "KO" : "EN";
                 langBtn.setAttribute("aria-label", lang === "en" ? "한국어로 전환" : "Switch to English");
             }}
-            langBtn.addEventListener("click", function () {{ apply(lang === "en" ? "ko" : "en"); }});
+            langBtn.addEventListener("click", function () {{
+                var next = lang === "en" ? "ko" : "en";
+                try {{ localStorage.setItem("bio-lang", next); }} catch (e) {{}}
+                var alt = document.querySelector('link[rel="alternate"][hreflang="' + next + '"]');
+                if (alt) {{ location.href = new URL(alt.href).pathname + location.search + location.hash; return; }}
+                apply(next);
+            }});
             themeBtn.addEventListener("click", function () {{
                 var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
                 root.setAttribute("data-theme", next);

@@ -12,6 +12,9 @@
     <link rel="icon" type="image/png" href="/assets/cmds-logo-round.png">
     <link rel="apple-touch-icon" href="/assets/cmds-logo-round.png">
     <link rel="canonical" href="https://bio.cmdspace.work/about">
+    <link rel="alternate" hreflang="ko" href="https://bio.cmdspace.work/about">
+    <link rel="alternate" hreflang="en" href="https://bio.cmdspace.work/en/about">
+    <link rel="alternate" hreflang="x-default" href="https://bio.cmdspace.work/about">
     <meta property="og:type" content="profile">
     <meta property="og:site_name" content="구요한 · CMDSPACE">
     <meta property="og:title" content="구요한은 이런 사람입니다 — CMDSPACE">
@@ -36,9 +39,11 @@
         "@context": "https://schema.org",
         "@type": "ProfilePage",
         "url": "https://bio.cmdspace.work/about",
+        "inLanguage": "ko",
         "dateModified": "2026-12-12",
         "mainEntity": {
             "@type": "Person",
+            "@id": "https://bio.cmdspace.work/#person",
             "name": "구요한",
             "alternateName": ["Yohan Koo", "具耀翰"],
             "jobTitle": "Founder & Principal Context Architect",
@@ -50,7 +55,8 @@
                 "https://cmdspace.work",
                 "https://www.linkedin.com/in/yohan-koo-a1baa3138/",
                 "https://www.youtube.com/@cmdspace",
-                "https://github.com/johnfkoo951"
+                "https://github.com/johnfkoo951",
+                "https://github.com/CMDSPACE-DEV"
             ],
             "knowsAbout": ["Knowledge management", "Generative AI", "Executive AI education", "Context engineering", "AI agents", "Obsidian"]
         }
@@ -62,6 +68,13 @@
                 var saved = localStorage.getItem("bio-theme");
                 var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
                 document.documentElement.setAttribute("data-theme", saved || (prefersDark ? "dark" : "light"));
+            } catch (e) {}
+            // A visitor who chose English with the toggle lands on the /en page; English URLs never redirect.
+            try {
+                var en = document.querySelector('link[rel="alternate"][hreflang="en"]');
+                if (document.documentElement.lang === "ko" && en && localStorage.getItem("bio-lang") === "en") {
+                    location.replace(new URL(en.href).pathname + location.search + location.hash);
+                }
             } catch (e) {}
         })();
     </script>
@@ -308,19 +321,17 @@
             </div>
         </section>
 
-        <footer><span data-ko="2026-12-12 기준 · 수치는 이력서 정본과 공개 기록에서 가져오고 반올림했습니다 · 고객사 이름은 표기하지 않습니다" data-en="As of 2026-12-12 · figures come from the canonical resume and public records, rounded · client names are not shown">2026-12-12 기준 · 수치는 이력서 정본과 공개 기록에서 가져오고 반올림했습니다 · 고객사 이름은 표기하지 않습니다</span><br><a href="/">bio.cmdspace.work</a> · <a href="https://cmdspace.work">cmdspace.work</a></footer>
+        <footer><span data-ko="2026-12-12 기준 · 수치는 이력서 정본과 공개 기록에서 가져오고 반올림했습니다 · 고객사 이름은 표기하지 않습니다" data-en="As of 2026-12-12 · figures come from the canonical resume and public records, rounded · client names are not shown">2026-12-12 기준 · 수치는 이력서 정본과 공개 기록에서 가져오고 반올림했습니다 · 고객사 이름은 표기하지 않습니다</span><br><a href="/">bio.cmdspace.work</a> · <a href="https://cmdspace.work">cmdspace.work</a> · <a class="lang-link" href="/en/about" hreflang="en" lang="en">English</a></footer>
     </main>
     <script>
         (function () {
             var root = document.documentElement;
-            var lang = "ko";
-            try { lang = localStorage.getItem("bio-lang") || "ko"; } catch (e) {}
+            var lang = root.getAttribute("lang") === "en" ? "en" : "ko";
             var langBtn = document.getElementById("langBtn");
             var themeBtn = document.getElementById("themeBtn");
             function apply(l) {
                 lang = l === "en" ? "en" : "ko";
                 root.setAttribute("lang", lang);
-                try { localStorage.setItem("bio-lang", lang); } catch (e) {}
                 document.querySelectorAll("[data-ko][data-en]").forEach(function (el) { el.textContent = el.getAttribute(lang === "en" ? "data-en" : "data-ko"); });
                 document.querySelectorAll("[data-ko-html][data-en-html]").forEach(function (el) { el.innerHTML = el.getAttribute(lang === "en" ? "data-en-html" : "data-ko-html"); });
                 document.querySelectorAll("[data-alt-ko][data-alt-en]").forEach(function (el) { el.setAttribute("alt", el.getAttribute(lang === "en" ? "data-alt-en" : "data-alt-ko")); });
@@ -328,7 +339,14 @@
                 langBtn.setAttribute("aria-label", lang === "en" ? "한국어로 전환" : "Switch to English");
                 themeBtn.setAttribute("aria-label", lang === "en" ? "Toggle dark mode" : "다크 모드 전환");
             }
-            langBtn.addEventListener("click", function () { apply(lang === "en" ? "ko" : "en"); });
+            function switchLang() {
+                var next = lang === "en" ? "ko" : "en";
+                try { localStorage.setItem("bio-lang", next); } catch (e) {}
+                var alt = document.querySelector('link[rel="alternate"][hreflang="' + next + '"]');
+                if (alt) { location.href = new URL(alt.href).pathname + location.search + location.hash; return; }
+                apply(next);
+            }
+            langBtn.addEventListener("click", switchLang);
             themeBtn.addEventListener("click", function () {
                 var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
                 root.setAttribute("data-theme", next);
@@ -338,7 +356,7 @@
                 if (e.isComposing || e.keyCode === 229 || e.metaKey || e.ctrlKey || e.altKey) return;
                 var t = e.target && e.target.tagName;
                 if (t === "INPUT" || t === "TEXTAREA") return;
-                if (e.key === "l" || e.key === "L") { apply(lang === "en" ? "ko" : "en"); }
+                if (e.key === "l" || e.key === "L") { switchLang(); }
                 else if (e.key === "d" || e.key === "D") { themeBtn.click(); }
                 else if (e.key === "1") { document.getElementById("strengths").scrollIntoView(); }
                 else if (e.key === "2") { document.getElementById("path").scrollIntoView(); }

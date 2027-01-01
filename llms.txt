@@ -27,6 +27,12 @@
 - [Generative Art Lab](https://labs.cmdspace.work/generative-art/): 코드로 만드는 미디어 아트 시안 랩 — 하이진재즈블렌드 2회 공연 LED와 3D 홀 몰입 보기
 - [Ask CMDSPACE](https://ask.cmdspace.work): 구요한에게 질문 남기기 — 모든 질문을 기록하고, 공개 자료로 답이 되면 안내
 
+## English
+
+- [Yohan Koo (구요한) · CMDSPACE](https://bio.cmdspace.work/en): English version of the bio page — profile, career highlights and public assets
+- [Who Yohan Koo is](https://bio.cmdspace.work/en/about): what he is good at and has done, the path so far, and what to bring him
+- [Agents & Harness](https://bio.cmdspace.work/en/agents): structure, scale and highlights of the agent system he runs
+
 ## 지금 열려 있는 강의 (기간 한정)
 
 - [월간 옵시디언 24회차](https://form.cmdspace.kr/r/8NeRJk): 구요한은 옵시디언 지식베이스를 이렇게 씁니다. 메타 글래스 앱 LENS부터 회의와 강의 자산화까지. 2026-12-30(수) 19:30~21:30 온라인 Zoom, 무료 참여 신청은 이 링크 (2026-12-30까지)

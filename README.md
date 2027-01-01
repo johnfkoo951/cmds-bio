@@ -15,6 +15,8 @@ cd /Users/yohankoo/DEV/cmds-bio
 # 1) 편집 — index.html 만 고치면 됨
 #    (링크/소셜/바이오/색상 전부 이 파일 안에)
 #    프로필·링크 변경 시 확인 날짜 2곳 갱신: 게이트웨이 칩 + 푸터 <time id="pageUpdated">
+#    한국어 페이지(index·about·agents)를 고쳤으면 영어 페이지 다시 생성 → en/*.html 함께 커밋
+python3 scripts/build-en.py
 
 # 2) (선택) SNS 팔로워 수 재수집 — assets/followers.json 갱신
 bash scripts/refresh-followers.sh
@@ -60,6 +62,9 @@ cd /Users/yohankoo/DEV/cmds-bio && claude -p "/bio-sns-refresh" --dangerously-sk
 ```
 cmds-bio/
 ├── index.html          # 페이지 본체 (프로필·소셜·링크·툴바 전부)
+├── about.html          # /about 소개 페이지
+├── agents.html         # /agents (scripts/build-agents.py 가 생성)
+├── en/                 # 영어 페이지 /en · /en/about · /en/agents (scripts/build-en.py 가 생성, 손으로 고치지 말 것)
 ├── assets/
 │   ├── cmds-icon-black.png       # clean PNG 로고 (favicon/light)
 │   ├── cmds-icon-white.png       # clean PNG 로고 (hero/dark)
@@ -78,7 +83,9 @@ cmds-bio/
 ├── vercel.json         # cleanUrls 설정
 ├── .vercelignore       # docs·README·scripts·미참조 이미지 배포 제외
 ├── scripts/
-│   └── refresh-followers.sh # SNS 팔로워 재수집 → followers.json 갱신
+│   ├── refresh-followers.sh # SNS 팔로워 재수집 → followers.json 갱신
+│   ├── build-agents.py      # agents.html 생성
+│   └── build-en.py          # 한국어 페이지 → en/ 영어 페이지 생성
 └── docs/               # 로컬 작업 문서 (공개 배포 안 됨)
     ├── 01-overview.md       # 구조·디자인 토큰
     ├── 02-profile.md        # 프로필·연락처·SNS (source of truth)
@@ -108,7 +115,15 @@ cmds-bio/
 - 메인 볼트 원본 노트: `/Users/yohankoo/Local Obsidian_MBP/CMDSPACE_Local_MBP/70. Outputs/71. Published/bio-cmdspace-work-link-hub.md`
 - `cmdspace.work`와 `bio.cmdspace.work`는 같은 링크 자산을 공유하므로, 링크 변경 시 두 사이트를 같이 확인합니다.
 - **지금 열려 있는 강의** (`#now`, 게이트웨이 위): 신청·공개 기간이 있는 강의만 둡니다. 카드의 `data-phases`(until·ko·en)를 KST 날짜로 골라 상태 문구를 바꾸고, 마지막 until 이 지나면 카드가, 카드가 0개면 섹션이 사라집니다. `data-tags` 를 넣지 않아 게이트웨이 필터·개수에서 빠집니다. 상시 링크만 게이트웨이에 둡니다.
-- **/agents** (에이전트와 하네스 소개): 정본은 `scripts/build-agents.py` 의 DATA. 고친 뒤 `python3 scripts/build-agents.py` → `agents.html`. 수치 재측정 방법은 `docs/06-worklog.md` 2026-10-15 항목.
+- **/agents** (에이전트와 하네스 소개): 정본은 `scripts/build-agents.py` 의 DATA. 고친 뒤 `python3 scripts/build-agents.py` → `agents.html` → `python3 scripts/build-en.py`. 수치 재측정 방법은 `docs/06-worklog.md` 2026-10-15 항목.
+
+## 영어 페이지 (/en · /en/about · /en/agents)
+
+- 한국어 페이지가 정본이고, 영어 번역은 각 요소의 `data-en` 계열 속성(`data-en`, `data-en-html`, `data-title-en`, `data-desc-en`, `data-tags-en`, `data-label-en`, `data-alt-en`, `data-phases`)에 둡니다. `python3 scripts/build-en.py` 가 그 영어를 서버 HTML 본문에 구워 `en/` 에 씁니다. JS를 실행하지 않는 검색·AI 크롤러도 영어 본문을 읽습니다.
+- 영어 제목·설명·OG 문구와 JSON-LD 영어 값은 `scripts/build-en.py` 의 `PAGES`·`PERSON_EN` 이 정본입니다. 새 한국어 문구를 넣을 때 `data-en` 을 함께 달지 않으면 생성기가 "Korean text left in body" 경고를 냅니다.
+- `python3 scripts/build-en.py --check` 는 `en/` 이 한국어 정본과 어긋나면 exit 1.
+- 두 언어는 `hreflang`(ko · en · x-default=한국어)과 각자의 `canonical` 로 연결되고, sitemap.xml 에도 같은 대응을 적었습니다. 언어 버튼은 같은 페이지의 다른 언어 URL로 이동하며 선택을 `bio-lang` 에 저장합니다. 영어를 고른 방문자가 한국어 URL로 오면 영어 URL로 보내고, 영어 URL은 리다이렉트하지 않습니다.
+- SNS 집계 자동 갱신(`refresh-followers.sh`)은 `index.html` 과 `followers.json` 만 고칩니다. 영어 페이지도 브라우저에서는 `followers.json` 을 읽어 최신 수치를 보여 주고, HTML에 구운 폴백 수치는 다음 `build-en.py` 실행 때 따라옵니다.
 
 ## Freshness semantics
 
