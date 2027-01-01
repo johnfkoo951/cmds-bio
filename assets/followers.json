@@ -1,15 +1,15 @@
 {
-  "asOf": "2026-12-21",
+  "asOf": "2026-12-28",
   "note": "플랫폼별 checkedAt은 실제 확인일. 수집 실패·미시도 시 이전 값과 확인일을 유지하며 lastAttemptAt은 전체 수집 시도일만 뜻함.",
   "platforms": [
     {
       "id": "linkedin",
       "label": "LinkedIn",
-      "count": 1810,
-      "display": "1,810",
+      "count": 1814,
+      "display": "1,814",
       "approx": false,
-      "checkedAt": "2026-12-14",
-      "status": "retained"
+      "checkedAt": "2026-12-28",
+      "status": "verified"
     },
     {
       "id": "x",
@@ -26,8 +26,8 @@
       "count": 2700,
       "display": "2.7K",
       "approx": true,
-      "checkedAt": "2026-12-14",
-      "status": "retained"
+      "checkedAt": "2026-12-28",
+      "status": "verified"
     },
     {
       "id": "instagram",
@@ -50,11 +50,11 @@
     {
       "id": "github",
       "label": "GitHub",
-      "count": 76,
-      "display": "76",
+      "count": 78,
+      "display": "78",
       "approx": false,
-      "checkedAt": "2026-12-14",
-      "status": "retained"
+      "checkedAt": "2026-12-28",
+      "status": "verified"
     },
     {
       "id": "email",
@@ -64,5 +64,5 @@
       "approx": false
     }
   ],
-  "lastAttemptAt": "2026-12-21"
+  "lastAttemptAt": "2026-12-28"
 }

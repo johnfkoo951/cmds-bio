@@ -23,6 +23,7 @@
 - [AKM Index](https://akm.cmdspace.work): 에이전틱 지식관리 평가 보드
 - [Jev × CMDS 실측 기록](https://jev.cmdspace.work): 판단만 하는 모델 Jev를 볼트 입력·검색에 붙여 잰 기록
 - [CMDSPACE Labs](https://labs.cmdspace.work): 강의·세션 발표자료와 실습 키트 자료실
+- [CMDS Jazz Lab](https://jazz-keys.cmdspace.work/): 건반을 누르면 코드 이름, 텐션, 어울리는 스케일을 한국어와 영어로 보여 주는 재즈 피아노 연습 페이지. 보이싱, 2-5-1 순환 루프, 귀 훈련, 무대용 곡 카드. 무료, 가입과 설치 없음
 - [Generative Art Lab](https://labs.cmdspace.work/generative-art/): 코드로 만드는 미디어 아트 시안 랩 — 하이진재즈블렌드 2회 공연 LED와 3D 홀 몰입 보기
 - [Ask CMDSPACE](https://ask.cmdspace.work): 구요한에게 질문 남기기 — 모든 질문을 기록하고, 공개 자료로 답이 되면 안내
 
